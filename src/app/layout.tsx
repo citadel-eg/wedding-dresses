@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     siteName: "Wedding Dresses",
     images: [
       {
-        url: "/logo.webp",
+        url: "/logo.png",
         width: 800,
         height: 600,
       },
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     title: "Wedding Dresses | فساتين الزفاف",
     description:
       "اكتشفي فستان أحلامكِ معنا. نقدم مجموعة راقية من فساتين السواريه والزفاف والتفصيل.",
-    images: ["/logo.webp"],
+    images: ["/logo.png"],
   },
 };
 

@@ -127,10 +127,10 @@ export function ServiceTypeModal({
   return (
     <>
       <div className="flex flex-col gap-3 items-center w-full">
-        <h2 className="font-semibold text-6 text-foreground text-center font-serif">
+        <h2 className="font-semibold text-[24px] text-foreground text-center font-serif">
           اختاري أقرب فرع لكِ
         </h2>
-        <p className="text-foreground-muted text-3.5 text-center font-sans">
+        <p className="text-foreground-muted text-[14px] text-center font-sans">
           حدّدي نوع الخدمة وموقعكِ لنوصلكِ إلى الفرع المناسب.
         </p>
       </div>
@@ -286,10 +286,10 @@ export function LocationModal({
   return (
     <>
       <div className="flex flex-col gap-3 items-center w-full">
-        <h2 className="font-semibold text-6 text-foreground text-center font-serif">
+        <h2 className="font-semibold text-[24px] text-foreground text-center font-serif">
           اختاري أقرب فرع لكِ
         </h2>
-        <p className="text-foreground-muted text-3.5 text-center font-sans">
+        <p className="text-foreground-muted text-[14px] text-center font-sans">
           أخبرينا بموقعكِ لنعثر على أقرب فرع إليكِ.
         </p>
       </div>
@@ -302,7 +302,7 @@ export function LocationModal({
           </span>
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
-              <span className="text-foreground text-3.75 font-serif">
+              <span className="text-foreground text-[15px] font-serif">
                 {selectedService || "الكل"}
               </span>
               {selectedService === "تفصيل" ? (
@@ -315,7 +315,7 @@ export function LocationModal({
             </div>
             <Button
               onClick={onBack}
-              className="text-primary-active text-3 font-medium underline font-sans  transition-colors"
+              className="text-primary-active text-[12px] font-medium underline font-sans  transition-colors"
             >
               تغيير
             </Button>
@@ -340,7 +340,7 @@ export function LocationModal({
               {!isLoadingLocation && <MapPin className="size-5" />}
             </button>
             {locationError && (
-              <span className="text-red-500 text-3 font-sans text-center">
+              <span className="text-red-500 text-[12px] font-sans text-center">
                 {locationError}
               </span>
             )}
@@ -470,10 +470,10 @@ export function AvailableBranchesModal({
   return (
     <>
       <div className="flex flex-col gap-3 items-center w-full">
-        <h2 className="font-semibold text-6 text-foreground text-center font-serif">
+        <h2 className="font-semibold text-[24px] text-foreground text-center font-serif">
           الفروع المتاحة
         </h2>
-        <p className="text-foreground-muted text-3.5 text-center font-sans">
+        <p className="text-foreground-muted text-[14px] text-center font-sans">
           {filteredAndSortedBranches.length > 0
             ? `${filteredAndSortedBranches.length} فرع متاح — اختاري وتواصلي مباشرةً.`
             : "لا توجد فروع متاحة لهذه الخدمة."}
@@ -488,7 +488,7 @@ export function AvailableBranchesModal({
             variant={"outline"}
             className="bg-background-alt border border-border flex items-center gap-1.5 hover:bg-[#f2eadc] transition-colors cursor-pointer"
           >
-            <span className="text-primary-active text-3 font-sans whitespace-nowrap">
+            <span className="text-primary-active text-[12px] font-sans whitespace-nowrap">
               تغيير الاختيارات
             </span>
           </Button>
@@ -502,14 +502,14 @@ export function AvailableBranchesModal({
             ) : (
               <Shirt className="size-3 text-primary-active shrink-0" />
             )}
-            <span className="text-primary-active text-3 font-sans whitespace-nowrap">
+            <span className="text-primary-active text-[12px] font-sans whitespace-nowrap">
               {selectedService || "الكل"}
             </span>
           </div>
           {selectedLocation && (
             <div className="bg-background-alt border border-border rounded-full px-3.75 py-1.25 flex items-center gap-1.5">
               <MapPin className="size-3 text-primary-active shrink-0" />
-              <span className="text-primary-active text-3 font-sans whitespace-nowrap">
+              <span className="text-primary-active text-[12px] font-sans whitespace-nowrap">
                 {selectedLocation}
               </span>
             </div>
@@ -537,7 +537,7 @@ export function AvailableBranchesModal({
               <div className="flex flex-col gap-1 items-end justify-center w-full">
                 <div className="flex items-center justify-between w-full">
                   {/* Distance Badge */}
-                  <div className="bg-background-alt text-primary-active px-3 py-1 rounded-full font-sans text-3">
+                  <div className="bg-background-alt text-primary-active px-3 py-1 rounded-full font-sans text-[12px]">
                     {branch.distance !== null
                       ? `${branch.distance.toFixed(1)} كم`
                       : branch.type}
@@ -551,7 +551,7 @@ export function AvailableBranchesModal({
                 </div>
 
                 <div className="flex items-center justify-end gap-2 w-full text-foreground-muted mt-1">
-                  <span className="font-sans text-3.5 text-right">
+                  <span className="font-sans text-[14px] text-right">
                     {branch.city}
                   </span>
                   <MapPin className="size-3.5 shrink-0" />
@@ -560,13 +560,13 @@ export function AvailableBranchesModal({
 
               <div className="border-t border-border pt-3 pb-1 flex flex-col gap-2">
                 <div className="flex items-center justify-end gap-2 text-foreground-muted">
-                  <span className="font-sans text-3 leading-relaxed text-right">
+                  <span className="font-sans text-[12px] leading-relaxed text-right">
                     {branch.address}
                   </span>
                   <Map className="size-3.5 shrink-0" />
                 </div>
                 <div className="flex items-center justify-end gap-2 text-foreground-muted">
-                  <span className="font-sans text-3 text-right" dir="ltr">
+                  <span className="font-sans text-[12px] text-right" dir="ltr">
                     {branch.phone}
                   </span>
                   <Phone className="size-3.5 shrink-0" />
@@ -576,7 +576,7 @@ export function AvailableBranchesModal({
               <div className="flex items-center justify-center gap-2 mt-1 w-full">
                 <a
                   href={branch.phoneLink}
-                  className="flex-1 flex items-center justify-center gap-2 border border-primary text-primary h-10 rounded-full hover:bg-background-alt transition-colors font-sans text-3 tracking-0.09"
+                  className="flex-1 flex items-center justify-center gap-2 border border-primary text-primary h-10 rounded-full hover:bg-background-alt transition-colors font-sans text-[12px] tracking-0.09"
                 >
                   اتصال
                   <Phone className="size-3.5" />
@@ -586,7 +586,7 @@ export function AvailableBranchesModal({
                     href={branch.googleMapsLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 border border-primary text-primary h-10 rounded-full hover:bg-background-alt transition-colors font-sans text-3 tracking-0.09"
+                    className="flex-1 flex items-center justify-center gap-2 border border-primary text-primary h-10 rounded-full hover:bg-background-alt transition-colors font-sans text-[12px] tracking-0.09"
                   >
                     الموقع
                     <MapPin className="size-3.5" />
@@ -596,7 +596,7 @@ export function AvailableBranchesModal({
                   href={branch.whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 flex items-center justify-center gap-2 bg-primary text-white h-10 rounded-full hover:bg-primary/90 transition-colors font-sans text-3 font-bold tracking-0.09"
+                  className="flex-1 flex items-center justify-center gap-2 bg-primary text-white h-10 rounded-full hover:bg-primary/90 transition-colors font-sans text-[12px] font-bold tracking-0.09"
                 >
                   واتساب
                   <MessageCircle className="size-3.5" />

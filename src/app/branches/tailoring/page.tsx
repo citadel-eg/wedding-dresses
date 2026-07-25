@@ -7,13 +7,13 @@ export const metadata = {
 
 import { tailoringBranches } from "@/data/branches";
 
-export default async function TailoringBranchesPage(
-  props: { searchParams?: Promise<{ location?: string }> }
-) {
+export default async function TailoringBranchesPage(props: {
+  searchParams?: Promise<{ location?: string }>;
+}) {
   const searchParams = await props.searchParams;
   const location = searchParams?.location;
 
-  let branches = [...tailoringBranches];
+  const branches = [...tailoringBranches];
   if (location) {
     branches.sort((a, b) => {
       if (a.city === location && b.city !== location) return -1;
@@ -25,13 +25,15 @@ export default async function TailoringBranchesPage(
   return (
     <BranchPage
       heroTag="Wedding Dresses"
-      heroTitle="فروع تفصيل"
+      heroTitle="تفصيل"
       heroDescription="خدمة تفصيل خاصة على مقاسكِ بأدق التفاصيل وأجود الخامات."
-      heroImage="/images/1.webp"
+      heroImage="/images/branches/3.webp"
       socialLinks={{
-        instagram: "https://www.instagram.com/nada_salah_couture?igsh=MXFrbDhuYWw5OXh3YQ==",
+        instagram:
+          "https://www.instagram.com/nada_salah_couture?igsh=MXFrbDhuYWw5OXh3YQ==",
         facebook: "https://www.facebook.com/share/1K4JqgApgt/?mibextid=wwXIfr",
-        tiktok: "https://www.tiktok.com/@nada_salah_eissa?_r=1&_t=ZS-983dliTC4qz",
+        tiktok:
+          "https://www.tiktok.com/@nada_salah_eissa?_r=1&_t=ZS-983dliTC4qz",
         whatsapp: "http://wa.me/201005152373",
       }}
       sectionTag="الفروع المتاحة"

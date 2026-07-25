@@ -7,13 +7,13 @@ export const metadata = {
 
 import { soireeBranches } from "@/data/branches";
 
-export default async function SoireeBranchesPage(
-  props: { searchParams?: Promise<{ location?: string }> }
-) {
+export default async function SoireeBranchesPage(props: {
+  searchParams?: Promise<{ location?: string }>;
+}) {
   const searchParams = await props.searchParams;
   const location = searchParams?.location;
 
-  let branches = [...soireeBranches];
+  const branches = [...soireeBranches];
   if (location) {
     branches.sort((a, b) => {
       if (a.city === location && b.city !== location) return -1;
@@ -27,11 +27,13 @@ export default async function SoireeBranchesPage(
       heroTag="Soirée & Second Look"
       heroTitle="سواريه والسكندلوك"
       heroDescription="فساتين سواريه مميزة تناسب جميع مناسباتك."
-      heroImage="/images/3.webp"
+      heroImage="/images/branches/1.webp"
       socialLinks={{
-        instagram: "https://www.instagram.com/wedding_dresses_soiree?igsh=MW1tN2dmeTFqdmg5Zg%3D%3D&utm_source=qr",
+        instagram:
+          "https://www.instagram.com/wedding_dresses_soiree?igsh=MW1tN2dmeTFqdmg5Zg%3D%3D&utm_source=qr",
         facebook: "https://www.facebook.com/share/195wREEs3Q/?mibextid=wwXIfr",
-        tiktok: "https://www.tiktok.com/@wedding_dresses_soire?_r=1&_t=ZS-983dN3A99a0",
+        tiktok:
+          "https://www.tiktok.com/@wedding_dresses_soire?_r=1&_t=ZS-983dN3A99a0",
         whatsapp: "http://wa.me/201039304444",
       }}
       sectionTag="الفروع المتاحة"

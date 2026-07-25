@@ -25,7 +25,7 @@ export function Header() {
         >
           <div className="w-12 h-12 relative rounded-full overflow-hidden flex items-center justify-center shrink-0 bg-black">
             <Image
-              src="/logo.webp"
+              src="/logo.png"
               alt="Wedding Dresses Logo"
               fill
               sizes="(max-width: 768px) 100vw, 48px"
@@ -42,7 +42,9 @@ export function Header() {
             href="/"
             className={cn(
               "font-serif text-[18px] transition-colors hover:text-(--color-primary)",
-              pathname === "/" ? "text-(--color-primary) font-semibold" : "text-(--color-foreground-muted)"
+              pathname === "/"
+                ? "text-(--color-primary) font-semibold"
+                : "text-(--color-foreground-muted)",
             )}
           >
             الرئيسية
@@ -51,7 +53,9 @@ export function Header() {
             href="/branches/wedding"
             className={cn(
               "font-serif text-[18px] transition-colors hover:text-(--color-primary)",
-              pathname === "/branches/wedding" ? "text-(--color-primary) font-semibold" : "text-(--color-foreground-muted)"
+              pathname === "/branches/wedding"
+                ? "text-(--color-primary) font-semibold"
+                : "text-(--color-foreground-muted)",
             )}
           >
             فساتين زفاف
@@ -60,7 +64,9 @@ export function Header() {
             href="/branches/soiree"
             className={cn(
               "font-serif text-[18px] transition-colors hover:text-(--color-primary)",
-              pathname === "/branches/soiree" ? "text-(--color-primary) font-semibold" : "text-(--color-foreground-muted)"
+              pathname === "/branches/soiree"
+                ? "text-(--color-primary) font-semibold"
+                : "text-(--color-foreground-muted)",
             )}
           >
             سواريه
@@ -69,19 +75,19 @@ export function Header() {
             href="/branches/tailoring"
             className={cn(
               "font-serif text-[18px] transition-colors hover:text-(--color-primary)",
-              pathname === "/branches/tailoring" ? "text-(--color-primary) font-semibold" : "text-(--color-foreground-muted)"
+              pathname === "/branches/tailoring"
+                ? "text-(--color-primary) font-semibold"
+                : "text-(--color-foreground-muted)",
             )}
           >
-            فروع تفصيل
+            تفصيل
           </Link>
         </nav>
 
         {/* Left side (RTL context) - Action (Desktop) */}
         <div className="hidden lg:flex items-center justify-end w-52">
           <BranchModalTrigger>
-            <button
-              className="flex items-center gap-2 border border-(--color-primary) text-(--color-primary) px-6.25 py-2.75 rounded-full hover:bg-(--color-background-alt) transition-colors font-serif text-[14px] font-medium cursor-pointer"
-            >
+            <button className="flex items-center gap-2 border border-(--color-primary) text-(--color-primary) px-6.25 py-2.75 rounded-full hover:bg-(--color-background-alt) transition-colors font-serif text-[14px] font-medium cursor-pointer">
               <MapPin className="w-4 h-4" />
               اعثري على فرع
             </button>
@@ -116,7 +122,7 @@ export function Header() {
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 relative rounded-full overflow-hidden flex items-center justify-center shrink-0 bg-black">
               <Image
-                src="/logo.webp"
+                src="/logo.png"
                 alt="Wedding Dresses Logo"
                 fill
                 sizes="40px"
@@ -139,7 +145,9 @@ export function Header() {
             onClick={() => setIsSidebarOpen(false)}
             className={cn(
               "font-serif text-lg transition-colors hover:text-(--color-primary)",
-              pathname === "/" ? "text-(--color-primary) font-semibold" : "text-(--color-foreground)"
+              pathname === "/"
+                ? "text-(--color-primary) font-semibold"
+                : "text-(--color-foreground)",
             )}
           >
             الرئيسية
@@ -149,7 +157,9 @@ export function Header() {
             onClick={() => setIsSidebarOpen(false)}
             className={cn(
               "font-serif text-lg transition-colors hover:text-(--color-primary)",
-              pathname === "/branches/wedding" ? "text-(--color-primary) font-semibold" : "text-(--color-foreground)"
+              pathname === "/branches/wedding"
+                ? "text-(--color-primary) font-semibold"
+                : "text-(--color-foreground)",
             )}
           >
             فساتين زفاف
@@ -159,7 +169,9 @@ export function Header() {
             onClick={() => setIsSidebarOpen(false)}
             className={cn(
               "font-serif text-lg transition-colors hover:text-(--color-primary)",
-              pathname === "/branches/soiree" ? "text-(--color-primary) font-semibold" : "text-(--color-foreground)"
+              pathname === "/branches/soiree"
+                ? "text-(--color-primary) font-semibold"
+                : "text-(--color-foreground)",
             )}
           >
             سواريه
@@ -169,7 +181,9 @@ export function Header() {
             onClick={() => setIsSidebarOpen(false)}
             className={cn(
               "font-serif text-lg transition-colors hover:text-(--color-primary)",
-              pathname === "/branches/tailoring" ? "text-(--color-primary) font-semibold" : "text-(--color-foreground)"
+              pathname === "/branches/tailoring"
+                ? "text-(--color-primary) font-semibold"
+                : "text-(--color-foreground)",
             )}
           >
             فروع تفصيل
@@ -188,7 +202,6 @@ export function Header() {
           </div>
         </nav>
       </div>
-
     </header>
   );
 }

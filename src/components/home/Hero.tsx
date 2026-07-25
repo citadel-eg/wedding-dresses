@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { Search, MapPin, Store } from "lucide-react";
 import {
   Select,
@@ -47,9 +48,14 @@ export function Hero() {
     <section className="relative w-full pt-10 px-6 lg:px-12 pb-32 md:pb-24 flex flex-col items-center">
       <div className="container 2xl:max-w-360 mx-auto w-full relative">
         {/* Hero Background & Overlay */}
-        <div className="relative w-full h-125 lg:h-176.25 rounded-3xl overflow-hidden shadow-lg">
-          {/* Using a placeholder image for the hero */}
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1594552072238-b8a33785b261?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center" />
+        <div className="relative w-full min-h-110 h-[732.594px] shrink-0 self-stretch rounded-3xl overflow-hidden shadow-lg">
+          <Image
+            src="/images/hero.jpg"
+            alt="Hero Background"
+            fill
+            className="object-cover object-center"
+            priority
+          />
           {/* Gradient Overlay */}
           <div className="absolute inset-0 bg-linear-to-l from-black/60 via-black/30 to-transparent" />
 
@@ -59,7 +65,7 @@ export function Hero() {
               Wedding Dresses
             </div>
 
-            <h1 className="font-serif font-semibold text-4xl md:text-5xl lg:text-15.5 text-white text-right w-full md:max-w-2xl lg:max-w-200 leading-tight">
+            <h1 className="font-serif font-semibold text-4xl md:text-5xl lg:text-[62px] text-white text-right w-full md:max-w-2xl lg:max-w-200 leading-tight">
               رحلة فستان أحلامكِ تبدأ من هنا
             </h1>
 
