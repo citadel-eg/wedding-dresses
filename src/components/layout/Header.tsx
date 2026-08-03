@@ -129,7 +129,9 @@ export function Header() {
                 className="object-contain"
               />
             </div>
-            <span className="font-serif font-medium text-lg">Wedding</span>
+            <span className="font-serif font-medium text-lg">
+              Wedding Dresses
+            </span>
           </div>
           <button
             onClick={() => setIsSidebarOpen(false)}
@@ -186,7 +188,7 @@ export function Header() {
                 : "text-(--color-foreground)",
             )}
           >
-            فروع تفصيل
+            تفصيل
           </Link>
 
           <div className="mt-4 pt-6 border-t border-(--color-border)">
