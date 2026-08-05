@@ -36,6 +36,9 @@ export const metadata: Metadata = {
   },
   description:
     "اكتشفي فستان أحلامكِ معنا. نقدم مجموعة راقية من فساتين السواريه والزفاف والتفصيل بأدق التفاصيل وأجود الخامات في القاهرة والمنصورة والزقازيق.",
+  verification: {
+    google: "fgigRAFcdQnb-NVMoQjodMVHRMDb9esrjRZj0xkz2uQ",
+  },
   keywords: [
     "فساتين زفاف",
     "فساتين سواريه",
