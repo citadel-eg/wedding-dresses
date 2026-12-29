@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { Categories } from "@/components/home/Categories";
+import { FeaturedDresses } from "@/components/home/FeaturedDresses";
 import { Features } from "@/components/home/Features";
 import { Contact } from "@/components/home/Contact";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { getAllDresses } from "@/lib/catalog";
 import { SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -40,7 +42,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const dresses = await getAllDresses();
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -59,6 +64,7 @@ export default function Home() {
       <JsonLd data={breadcrumbSchema} />
       <Hero />
       <Categories />
+      <FeaturedDresses dresses={dresses} />
       <Features />
       <Contact />
     </div>

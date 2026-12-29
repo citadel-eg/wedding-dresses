@@ -2,8 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { El_Messiri, Tajawal, Geist } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 import { LenisProvider } from "@/components/providers/LenisProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_URL, SITE_NAME, GOOGLE_SITE_VERIFICATION } from "@/lib/seo";
@@ -99,7 +98,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: "/icon.png",
-    apple: "/logo.png",
+    apple: "/brand-logo.png",
   },
 };
 
@@ -113,7 +112,7 @@ export default function RootLayout({
     "@type": "Organization",
     name: "Wedding Dresses",
     url: baseUrl,
-    logo: `${baseUrl}/logo.png`,
+    logo: `${baseUrl}/brand-logo.png`,
     description:
       "مجموعة راقية من فساتين السواريه والزفاف والتفصيل بأدق التفاصيل وأجود الخامات.",
     sameAs: [
@@ -156,14 +155,7 @@ export default function RootLayout({
       </head>
       <body className="flex flex-col min-h-screen bg-var(--color-background-alt) text-var(--color-foreground) font-sans">
         <LenisProvider>
-          <Header />
-
-          {/* Main Content */}
-          <main className="flex-1 w-full flex flex-col relative">
-            {children}
-          </main>
-
-          <Footer />
+          <SiteChrome>{children}</SiteChrome>
         </LenisProvider>
       </body>
     </html>

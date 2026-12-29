@@ -5,11 +5,11 @@ import {
   ChevronDown,
   Phone,
   Map,
-  MessageCircle,
   Scissors,
   Sparkles,
   Shirt,
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { allBranches } from "@/data/branches";
 import { Button } from "../ui/button";
 import { governorates, cities } from "egydata";
@@ -599,7 +599,7 @@ export function AvailableBranchesModal({
                   className="flex-1 flex items-center justify-center gap-2 bg-primary text-white h-10 rounded-full hover:bg-primary/90 transition-colors font-sans text-[12px] font-bold tracking-0.09"
                 >
                   واتساب
-                  <MessageCircle className="size-3.5" />
+                  <WhatsAppIcon className="size-4 shrink-0" />
                 </a>
               </div>
             </div>

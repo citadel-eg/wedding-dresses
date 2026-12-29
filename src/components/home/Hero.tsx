@@ -45,7 +45,7 @@ export function Hero() {
   };
 
   return (
-    <section className="relative w-full pt-10 px-6 lg:px-12 pb-32 md:pb-24 flex flex-col items-center">
+    <section className="relative z-20 w-full pt-10 px-6 lg:px-12 pb-32 md:pb-24 flex flex-col items-center">
       <div className="container 2xl:max-w-360 mx-auto w-full relative">
         {/* Hero Background & Overlay */}
         <div className="relative w-full min-h-110 h-[732.594px] shrink-0 self-stretch rounded-3xl overflow-hidden shadow-lg">
@@ -61,7 +61,7 @@ export function Hero() {
           <div className="absolute inset-0 bg-linear-to-l from-black/60 via-black/30 to-transparent" />
 
           {/* Hero Content */}
-          <div className="absolute inset-0 p-6 md:p-12 lg:p-20 flex flex-col justify-center items-end gap-4 md:gap-6">
+          <div className="absolute inset-0 p-6 md:p-12 lg:p-20 flex flex-col justify-center items-start gap-4 md:gap-6">
             <div className="bg-(--color-primary) text-white px-4 md:px-5 py-2 rounded-full font-serif text-xs md:text-sm uppercase flex items-center justify-center">
               Wedding Dresses
             </div>
@@ -78,7 +78,7 @@ export function Hero() {
         </div>
 
         {/* Floating Search Card */}
-        <div className="absolute -bottom-30 md:-bottom-16 left-1/2 -translate-x-1/2 w-full max-w-5xl z-10 px-4 md:px-0">
+        <div className="absolute -bottom-30 md:-bottom-16 left-1/2 -translate-x-1/2 w-full max-w-5xl z-30 px-4 md:px-0">
           <div
             className="bg-white/95 backdrop-blur-sm border border-(--color-border) rounded-3xl p-6 md:p-8 shadow-[0px_30px_80px_0px_rgba(120,90,30,0.1)]"
             dir="rtl"
@@ -116,7 +116,7 @@ export function Hero() {
 
                   {isLocationOpen && (
                     <div
-                      className="absolute top-full mt-2 w-full bg-white border border-(--color-border) rounded-2xl shadow-lg z-50 flex flex-col overflow-hidden max-h-60 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-none"
+                      className="absolute top-full mt-2 w-full bg-white border border-(--color-border) rounded-2xl shadow-lg z-[9999] flex flex-col overflow-hidden max-h-60 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] scrollbar-none"
                       dir="rtl"
                       data-lenis-prevent
                     >

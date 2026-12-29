@@ -23,13 +23,13 @@ export function Header() {
           href="/"
           className="flex items-center gap-3 lg:w-52 justify-start"
         >
-          <div className="w-12 h-12 relative rounded-full overflow-hidden flex items-center justify-center shrink-0 bg-black">
+          <div className="w-12 h-12 relative rounded-[8px] overflow-hidden flex items-center justify-center shrink-0">
             <Image
-              src="/logo.png"
+              src="/brand-logo.png"
               alt="Wedding Dresses Logo"
               fill
-              sizes="(max-width: 768px) 100vw, 48px"
-              className="object-contain"
+              sizes="48px"
+              className="object-cover"
             />
           </div>
           <div className="text-[20px] font-serif font-medium text-(--color-foreground) whitespace-nowrap">
@@ -43,44 +43,46 @@ export function Header() {
             className={cn(
               "font-serif text-[18px] transition-colors hover:text-(--color-primary)",
               pathname === "/"
-                ? "text-(--color-primary) font-semibold"
+                ? "text-(--color-primary-active) font-semibold"
                 : "text-(--color-foreground-muted)",
             )}
           >
             الرئيسية
           </Link>
           <Link
-            href="/branches/wedding"
+            href="/dresses"
             className={cn(
               "font-serif text-[18px] transition-colors hover:text-(--color-primary)",
-              pathname === "/branches/wedding"
-                ? "text-(--color-primary) font-semibold"
+              pathname.startsWith("/dresses")
+                ? "text-(--color-primary-active) font-semibold"
                 : "text-(--color-foreground-muted)",
             )}
           >
-            فساتين زفاف
+            الفساتين
           </Link>
           <Link
-            href="/branches/soiree"
+            href="/branches"
             className={cn(
               "font-serif text-[18px] transition-colors hover:text-(--color-primary)",
-              pathname === "/branches/soiree"
-                ? "text-(--color-primary) font-semibold"
+              pathname.startsWith("/branches") ||
+                pathname.startsWith("/branch/") ||
+                pathname === "/store-placement"
+                ? "text-(--color-primary-active) font-semibold"
                 : "text-(--color-foreground-muted)",
             )}
           >
-            سواريه
+            الفروع
           </Link>
           <Link
-            href="/branches/tailoring"
+            href="/why-us"
             className={cn(
               "font-serif text-[18px] transition-colors hover:text-(--color-primary)",
-              pathname === "/branches/tailoring"
-                ? "text-(--color-primary) font-semibold"
+              pathname === "/why-us"
+                ? "text-(--color-primary-active) font-semibold"
                 : "text-(--color-foreground-muted)",
             )}
           >
-            تفصيل
+            لماذا نحن
           </Link>
         </nav>
 
@@ -121,13 +123,13 @@ export function Header() {
       >
         <div className="p-6 flex items-center justify-between border-b border-(--color-border)">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 relative rounded-full overflow-hidden flex items-center justify-center shrink-0 bg-black">
+            <div className="w-10 h-10 relative rounded-[8px] overflow-hidden flex items-center justify-center shrink-0">
               <Image
-                src="/logo.png"
+                src="/brand-logo.png"
                 alt="Wedding Dresses Logo"
                 fill
                 sizes="40px"
-                className="object-contain"
+                className="object-cover"
               />
             </div>
             <span className="font-serif font-medium text-lg">
@@ -150,47 +152,49 @@ export function Header() {
             className={cn(
               "font-serif text-lg transition-colors hover:text-(--color-primary)",
               pathname === "/"
-                ? "text-(--color-primary) font-semibold"
+                ? "text-(--color-primary-active) font-semibold"
                 : "text-(--color-foreground)",
             )}
           >
             الرئيسية
           </Link>
           <Link
-            href="/branches/wedding"
+            href="/dresses"
             onClick={() => setIsSidebarOpen(false)}
             className={cn(
               "font-serif text-lg transition-colors hover:text-(--color-primary)",
-              pathname === "/branches/wedding"
-                ? "text-(--color-primary) font-semibold"
+              pathname.startsWith("/dresses")
+                ? "text-(--color-primary-active) font-semibold"
                 : "text-(--color-foreground)",
             )}
           >
-            فساتين زفاف
+            الفساتين
           </Link>
           <Link
-            href="/branches/soiree"
+            href="/branches"
             onClick={() => setIsSidebarOpen(false)}
             className={cn(
               "font-serif text-lg transition-colors hover:text-(--color-primary)",
-              pathname === "/branches/soiree"
-                ? "text-(--color-primary) font-semibold"
+              pathname.startsWith("/branches") ||
+                pathname.startsWith("/branch/") ||
+                pathname === "/store-placement"
+                ? "text-(--color-primary-active) font-semibold"
                 : "text-(--color-foreground)",
             )}
           >
-            سواريه
+            الفروع
           </Link>
           <Link
-            href="/branches/tailoring"
+            href="/why-us"
             onClick={() => setIsSidebarOpen(false)}
             className={cn(
               "font-serif text-lg transition-colors hover:text-(--color-primary)",
-              pathname === "/branches/tailoring"
-                ? "text-(--color-primary) font-semibold"
+              pathname === "/why-us"
+                ? "text-(--color-primary-active) font-semibold"
                 : "text-(--color-foreground)",
             )}
           >
-            تفصيل
+            لماذا نحن
           </Link>
 
           <div className="mt-4 pt-6 border-t border-(--color-border)">

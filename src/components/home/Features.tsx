@@ -43,7 +43,7 @@ const features = [
 
 export function Features() {
   return (
-    <section className="py-16 md:py-24 flex flex-col items-center bg-(--color-background-alt) w-full">
+    <section id="why-us" className="py-16 md:py-24 flex flex-col items-center bg-(--color-background-alt) w-full scroll-mt-20">
       <div className="container 2xl:max-w-360 mx-auto px-6 lg:px-12 flex flex-col gap-10 md:gap-14">
         {/* Section Heading */}
         <div className="flex flex-col items-center gap-2">
@@ -67,7 +67,7 @@ export function Features() {
           {features.map((feature) => (
             <div
               key={feature.id}
-              className="bg-white border border-(--color-border) rounded-3xl p-6 md:p-8 flex flex-col gap-4 md:gap-6 items-end hover:scale-105 md:hover:scale-110 transition-transform duration-500"
+              className="bg-white border border-(--color-border) rounded-3xl p-6 md:p-8 flex flex-col gap-4 md:gap-6 items-start hover:scale-105 md:hover:scale-105 transition-transform duration-500"
             >
               {/* Icon Container */}
               <div className="bg-[#f7efe3] w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center shrink-0">
@@ -75,7 +75,7 @@ export function Features() {
               </div>
 
               {/* Content */}
-              <div className="flex flex-col gap-2 items-end">
+              <div className="flex flex-col gap-2 items-start w-full">
                 <h3 className="font-serif font-semibold text-xl md:text-2xl text-(--color-foreground) text-right">
                   {feature.title}
                 </h3>

@@ -3,13 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ArrowLeft,
+  ArrowRight,
   MapPin,
   Phone,
   Clock,
   PhoneCall,
   Map,
-  MessageCircle,
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 export interface BranchData {
   id: string;
@@ -22,6 +24,7 @@ export interface BranchData {
   whatsappLink: string;
   googleMapsLink: string;
   phoneLink: string;
+  catalogSlug?: string;
   lat?: number;
   lng?: number;
 }
@@ -159,17 +162,19 @@ export function BranchPage({
       <section className="w-full">
         <div className="bg-(--color-background-alt) border-b border-(--color-border) py-5">
           <div className="container 2xl:max-w-360 mx-auto px-6 lg:px-12 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-(--color-foreground-muted)">
+            <Link
+              href="/branches"
+              className="flex items-center gap-2 border border-(--color-primary) text-[#805817] bg-white px-5 py-2.5 rounded-full hover:bg-[#f7efe3] transition-colors font-sans text-[14px] font-bold"
+            >
+              <ArrowRight className="w-4 h-4" />
+              <span>تغيير نوع الفرع</span>
+            </Link>
+            <div className="flex items-center gap-1.5 text-(--color-foreground-muted)">
+              <MapPin className="w-4 h-4 text-(--color-primary)" />
               <span className="font-sans text-[14px] font-medium">
-                {branches.length} فرع متاح
+                {branches.length === 1 ? "فرع واحد" : `${branches.length} فروع`}
               </span>
             </div>
-            <Link
-              href="/"
-              className="flex items-center gap-2 border border-(--color-primary) text-(--color-primary) px-5 py-2.5 rounded-full hover:bg-white transition-colors font-sans text-[14px] font-medium"
-            >
-              <span>العودة للرئيسية</span>
-            </Link>
           </div>
         </div>
 
@@ -279,9 +284,20 @@ export function BranchPage({
                     className="flex-1 flex items-center justify-center gap-2 bg-(--color-primary) text-white h-10 rounded-full hover:bg-primary/90 transition-colors font-sans text-[12px] font-bold tracking-0.09"
                   >
                     واتساب
-                    <MessageCircle className="w-3.5 h-3.5" />
+                    <WhatsAppIcon className="w-4 h-4 shrink-0" />
                   </a>
                 </div>
+
+                {branch.catalogSlug && (
+                  <Link
+                    href={`/branch/${branch.catalogSlug}`}
+                    dir="rtl"
+                    className="mt-1.5 w-full h-11 rounded-full border border-[#e4d5bc] bg-white hover:bg-(--color-background-alt) text-[#805817] flex items-center justify-center gap-2 font-sans font-bold text-[14px] transition-colors"
+                  >
+                    <span>عرض كتالوج الفرع</span>
+                    <ArrowLeft className="w-4 h-4" />
+                  </Link>
+                )}
               </div>
             ))}
           </div>

@@ -203,4 +203,25 @@ h6 {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
+  /* Cross-browser password, select & autofill normalization (Edge, Safari, Chrome, Firefox) */
+  input[type="password"]::-ms-reveal,
+  input[type="password"]::-ms-clear,
+  select::-ms-expand {
+    display: none;
+  }
+
+  select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0px 1000px #ffffff inset;
+    -webkit-text-fill-color: #2a2621;
+    transition: background-color 5000s ease-in-out 0s;
+  }
 }
