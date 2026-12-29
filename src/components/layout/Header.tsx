@@ -96,6 +96,7 @@ export function Header() {
 
         {/* Hamburger Icon (Mobile) */}
         <button
+          aria-label="فتح القائمة"
           className="lg:hidden text-(--color-foreground) p-2"
           onClick={() => setIsSidebarOpen(true)}
         >
@@ -134,6 +135,7 @@ export function Header() {
             </span>
           </div>
           <button
+            aria-label="إغلاق القائمة"
             onClick={() => setIsSidebarOpen(false)}
             className="text-(--color-foreground-muted) p-2 hover:bg-gray-100 rounded-full"
           >

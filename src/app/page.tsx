@@ -4,19 +4,22 @@ import { Categories } from "@/components/home/Categories";
 import { Features } from "@/components/home/Features";
 import { Contact } from "@/components/home/Contact";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "الصفحة الرئيسية | فساتين الزفاف والسواريه",
+  title: {
+    absolute: "Wedding Dresses | فساتين زفاف وسواريه وتفصيل في مصر",
+  },
   description:
-    "اكتشفي فستان أحلامكِ معنا. نقدم مجموعة راقية من فساتين السواريه والزفاف والتفصيل بأدق التفاصيل وأجود الخامات.",
+    "اكتشفي فستان أحلامكِ معنا. نقدم مجموعة راقية من فساتين السواريه والزفاف والتفصيل بأدق التفاصيل وأجود الخامات في القاهرة والمنصورة والزقازيق.",
   alternates: {
-    canonical: "https://wedding-dresses.vercel.app",
+    canonical: SITE_URL,
   },
   openGraph: {
-    title: "Wedding Dresses | الصفحة الرئيسية",
+    title: "Wedding Dresses | فساتين زفاف وسواريه وتفصيل في مصر",
     description:
-      "اكتشفي فستان أحلامكِ معنا. نقدم مجموعة راقية من فساتين السواريه والزفاف والتفصيل.",
-    url: "https://wedding-dresses.vercel.app",
+      "اكتشفي فستان أحلامكِ معنا. نقدم مجموعة راقية من فساتين السواريه والزفاف والتفصيل في القاهرة والمنصورة والزقازيق.",
+    url: SITE_URL,
     locale: "ar_EG",
     type: "website",
     images: [
@@ -24,13 +27,13 @@ export const metadata: Metadata = {
         url: "/images/hero.jpg",
         width: 1200,
         height: 630,
-        alt: "Wedding Dresses Hero Image",
+        alt: "Wedding Dresses - فساتين زفاف وسواريه وتفصيل",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wedding Dresses | الصفحة الرئيسية",
+    title: "Wedding Dresses | فساتين زفاف وسواريه وتفصيل في مصر",
     description:
       "اكتشفي فستان أحلامكِ معنا. نقدم مجموعة راقية من فساتين السواريه والزفاف والتفصيل.",
     images: ["/images/hero.jpg"],
@@ -46,7 +49,7 @@ export default function Home() {
         "@type": "ListItem",
         position: 1,
         name: "الرئيسية",
-        item: "https://wedding-dresses.vercel.app",
+        item: SITE_URL,
       },
     ],
   };

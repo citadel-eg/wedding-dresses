@@ -1,25 +1,35 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "حجز موعد | احجزي موعدكِ الخاص",
   description:
-    "احجزي موعدكِ الخاص لاستشارة خبراء الأزياء وتجربة فساتين الزفاف والسواريه بأرقى الفروع.",
+    "احجزي موعدكِ الخاص لاستشارة خبراء الأزياء وتجربة فساتين الزفاف والسواريه بأرقى الفروع في القاهرة والمنصورة والزقازيق.",
   alternates: {
-    canonical: "https://wedding-dresses.vercel.app/contact",
+    canonical: `${SITE_URL}/contact`,
   },
   openGraph: {
     title: "حجز موعد | Wedding Dresses",
     description: "احجزي موعدكِ الخاص لاستشارة خبراء الأزياء وتجربة أجمل الفساتين.",
-    url: "https://wedding-dresses.vercel.app/contact",
+    url: `${SITE_URL}/contact`,
     locale: "ar_EG",
     type: "website",
+    images: [
+      {
+        url: "/images/hero.jpg",
+        width: 1200,
+        height: 630,
+        alt: "حجز موعد فساتين زفاف وسواريه - Wedding Dresses",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "حجز موعد | Wedding Dresses",
     description: "احجزي موعدكِ الخاص لاستشارة خبراء الأزياء وتجربة أجمل الفساتين.",
+    images: ["/images/hero.jpg"],
   },
 };
 
@@ -32,13 +42,13 @@ export default function Contact() {
         "@type": "ListItem",
         position: 1,
         name: "الرئيسية",
-        item: "https://wedding-dresses.vercel.app",
+        item: SITE_URL,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "حجز موعد",
-        item: "https://wedding-dresses.vercel.app/contact",
+        item: `${SITE_URL}/contact`,
       },
     ],
   };

@@ -1,3 +1,5 @@
+"use client";
+
 import { Scissors, Sparkles, Palette, Users, Star, Map } from "lucide-react";
 
 const features = [

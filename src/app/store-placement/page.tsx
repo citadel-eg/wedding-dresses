@@ -2,25 +2,35 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "فروعنا وبوتيكاتنا | عناوين ومواقع الفروع",
   description:
-    "تعرفي على كافة فروع وبوتيكات Wedding Dresses في القاهرة والمنصورة والزقازيق. زورين لتجربة أجمل تشكيلات الفساتين.",
+    "تعرفي على كافة فروع وبوتيكات Wedding Dresses في القاهرة والمنصورة والزقازيق. زورينا لتجربة أجمل تشكيلات فساتين الزفاف والسواريه.",
   alternates: {
-    canonical: "https://wedding-dresses.vercel.app/store-placement",
+    canonical: `${SITE_URL}/store-placement`,
   },
   openGraph: {
     title: "فروعنا وبوتيكاتنا | Wedding Dresses",
     description: "تعرفي على كافة فروع وبوتيكات Wedding Dresses وساعات العمل والعناوين.",
-    url: "https://wedding-dresses.vercel.app/store-placement",
+    url: `${SITE_URL}/store-placement`,
     locale: "ar_EG",
     type: "website",
+    images: [
+      {
+        url: "/images/hero.jpg",
+        width: 1200,
+        height: 630,
+        alt: "فروع وبوتيكات Wedding Dresses",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "فروعنا وبوتيكاتنا | Wedding Dresses",
     description: "تعرفي على كافة فروع وبوتيكات Wedding Dresses وساعات العمل والعناوين.",
+    images: ["/images/hero.jpg"],
   },
 };
 
@@ -33,13 +43,13 @@ export default function StorePlacement() {
         "@type": "ListItem",
         position: 1,
         name: "الرئيسية",
-        item: "https://wedding-dresses.vercel.app",
+        item: SITE_URL,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "فروعنا",
-        item: "https://wedding-dresses.vercel.app/store-placement",
+        item: `${SITE_URL}/store-placement`,
       },
     ],
   };
@@ -53,7 +63,7 @@ export default function StorePlacement() {
         <h1 className="font-serif text-4xl md:text-5xl text-neutral-900 mb-4">فروعنا وبوتيكاتنا</h1>
         <div className="w-16 h-px bg-neutral-300 mx-auto mb-6"></div>
         <p className="text-neutral-500 max-w-lg mx-auto text-sm md:text-base leading-relaxed">
-          عاشي تجربة Wedding Dresses الفريدة بنفسكِ. تفضلي بزيارة أقرب بوتيك لتجربة أحدث تشكيلاتنا الراعية.
+          عيشي تجربة Wedding Dresses الفريدة بنفسكِ. تفضلي بزيارة أقرب بوتيك لتجربة أحدث تشكيلاتنا الراقية.
         </p>
       </section>
 
@@ -152,7 +162,7 @@ export default function StorePlacement() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
                   <h3 className="font-serif text-xl text-neutral-800 mb-2">خريطة الفروع</h3>
-                  <p className="text-sm text-neutral-500">زورين في أقرب فرع إليكِ للحصول على أرقى خدمة وتصميم.</p>
+                  <p className="text-sm text-neutral-500">زورينا في أقرب فرع إليكِ للحصول على أرقى خدمة وتصميم.</p>
                 </div>
               </div>
             </div>

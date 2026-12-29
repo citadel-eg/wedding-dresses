@@ -1,4 +1,7 @@
+"use client";
+
 import { ChevronLeft } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 const categories = [
@@ -56,9 +59,12 @@ export function Categories() {
             >
               {/* Image Container */}
               <div className="h-64 md:h-80 relative w-full overflow-hidden rounded-t-[23px]">
-                <div
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-                  style={{ backgroundImage: `url(${category.image})` }}
+                <Image
+                  src={category.image}
+                  alt={`فساتين ${category.title} - Wedding Dresses`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
 

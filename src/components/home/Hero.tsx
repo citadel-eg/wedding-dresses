@@ -51,8 +51,9 @@ export function Hero() {
         <div className="relative w-full min-h-110 h-[732.594px] shrink-0 self-stretch rounded-3xl overflow-hidden shadow-lg">
           <Image
             src="/images/hero.jpg"
-            alt="Hero Background"
+            alt="فساتين زفاف وسواريه وتفصيل فاخرة - Wedding Dresses"
             fill
+            sizes="100vw"
             className="object-cover object-center"
             priority
           />

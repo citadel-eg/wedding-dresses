@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { BranchPage } from "@/components/branches/BranchPage";
 import { tailoringBranches } from "@/data/branches";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "تفصيل فساتين خاصة | خياطة وتفصيل راقي على مقاسكِ",
   description:
     "خدمة تفصيل فساتين خاصة ومخصصة بأدق التفاصيل وأجود الخامات العالمية. صممي فستان أحلامكِ مع خبيرات التصميم والتفصيل.",
   alternates: {
-    canonical: "https://wedding-dresses.vercel.app/branches/tailoring",
+    canonical: `${SITE_URL}/branches/tailoring`,
   },
   keywords: [
     "تفصيل فساتين",
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     title: "خدمة التفصيل | Wedding Dresses",
     description:
       "خدمة تفصيل خاصة على مقاسكِ بأدق التفاصيل وأجود الخامات. اعثري على أقرب فرع تفصيل إليكِ.",
-    url: "https://wedding-dresses.vercel.app/branches/tailoring",
+    url: `${SITE_URL}/branches/tailoring`,
     locale: "ar_EG",
     type: "website",
     images: [
@@ -68,55 +69,58 @@ export default async function TailoringBranchesPage(props: {
         "@type": "ListItem",
         position: 1,
         name: "الرئيسية",
-        item: "https://wedding-dresses.vercel.app",
+        item: SITE_URL,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "تفصيل فساتين",
-        item: "https://wedding-dresses.vercel.app/branches/tailoring",
+        item: `${SITE_URL}/branches/tailoring`,
       },
     ],
   };
 
-  const localBusinessSchemas = tailoringBranches.map((branch) => ({
+  const localBusinessSchemas = {
     "@context": "https://schema.org",
-    "@type": "BridalShop",
-    "@id": `https://wedding-dresses.vercel.app/branches/tailoring#${branch.id}`,
-    name: `Wedding Dresses Couture & Tailoring - ${branch.name}`,
-    image: "https://wedding-dresses.vercel.app/images/branches/3.webp",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: branch.address,
-      addressLocality: branch.city,
-      addressRegion: branch.city,
-      addressCountry: "EG",
-    },
-    telephone: branch.phone,
-    priceRange: "$$$",
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday",
-        ],
-        opens: "13:00",
-        closes: "22:00",
+    "@graph": tailoringBranches.map((branch) => ({
+      "@type": "ClothingStore",
+      "@id": `${SITE_URL}/branches/tailoring#${branch.id}`,
+      name: `Wedding Dresses Couture & Tailoring - ${branch.name}`,
+      image: `${SITE_URL}/images/branches/3.webp`,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: branch.address,
+        addressLocality: branch.city,
+        addressRegion: branch.city,
+        addressCountry: "EG",
       },
-    ],
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: branch.lat,
-      longitude: branch.lng,
-    },
-    url: "https://wedding-dresses.vercel.app/branches/tailoring",
-  }));
+      telephone: branch.phone,
+      priceRange: "$$$",
+      hasMap: branch.googleMapsLink,
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday",
+          ],
+          opens: "13:00",
+          closes: "22:00",
+        },
+      ],
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: branch.lat,
+        longitude: branch.lng,
+      },
+      url: `${SITE_URL}/branches/tailoring`,
+    })),
+  };
 
   return (
     <>

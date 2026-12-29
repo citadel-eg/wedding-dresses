@@ -1,42 +1,43 @@
 import { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://wedding-dresses.vercel.app";
+  const lastModified = new Date();
 
   return [
     {
-      url: `${baseUrl}`,
-      lastModified: new Date(),
+      url: SITE_URL,
+      lastModified,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/branches/wedding`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/branches/wedding`,
+      lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/branches/soiree`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/branches/soiree`,
+      lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/branches/tailoring`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/branches/tailoring`,
+      lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/contact`,
+      lastModified,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/store-placement`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/store-placement`,
+      lastModified,
       changeFrequency: "monthly",
       priority: 0.8,
     },

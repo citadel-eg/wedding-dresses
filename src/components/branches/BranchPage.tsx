@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -60,8 +62,9 @@ export function BranchPage({
       <section className="relative w-full h-134.75 shrink-0 self-stretch overflow-hidden">
         <Image
           src={heroImage}
-          alt={heroTitle}
+          alt={`${heroTitle} - Wedding Dresses`}
           fill
+          sizes="100vw"
           className="object-cover object-center"
           priority
         />

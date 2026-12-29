@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { LenisProvider } from "@/components/providers/LenisProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_URL, SITE_NAME, GOOGLE_SITE_VERIFICATION } from "@/lib/seo";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -20,7 +21,7 @@ const tajawal = Tajawal({
   weight: ["400", "500", "700"],
 });
 
-const baseUrl = "https://wedding-dresses.vercel.app";
+const baseUrl = SITE_URL;
 
 export const viewport: Viewport = {
   themeColor: "#b89047",
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
   description:
     "اكتشفي فستان أحلامكِ معنا. نقدم مجموعة راقية من فساتين السواريه والزفاف والتفصيل بأدق التفاصيل وأجود الخامات في القاهرة والمنصورة والزقازيق.",
   verification: {
-    google: "fgigRAFcdQnb-NVMoQjodMVHRMDb9esrjRZj0xkz2uQ",
+    google: GOOGLE_SITE_VERIFICATION,
   },
   keywords: [
     "فساتين زفاف",
@@ -77,13 +78,13 @@ export const metadata: Metadata = {
     description:
       "اكتشفي فستان أحلامكِ معنا. نقدم مجموعة راقية من فساتين السواريه والزفاف والتفصيل بأدق التفاصيل وأجود الخامات.",
     url: baseUrl,
-    siteName: "Wedding Dresses",
+    siteName: SITE_NAME,
     images: [
       {
-        url: "/logo.png",
-        width: 800,
-        height: 600,
-        alt: "Wedding Dresses Logo",
+        url: "/images/hero.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Wedding Dresses - فساتين الزفاف والسواريه والتفصيل",
       },
     ],
     locale: "ar_EG",
@@ -94,7 +95,7 @@ export const metadata: Metadata = {
     title: "Wedding Dresses | فساتين الزفاف والسواريه",
     description:
       "اكتشفي فستان أحلامكِ معنا. نقدم مجموعة راقية من فساتين السواريه والزفاف والتفصيل.",
-    images: ["/logo.png"],
+    images: ["/images/hero.jpg"],
   },
   icons: {
     icon: "/icon.png",
