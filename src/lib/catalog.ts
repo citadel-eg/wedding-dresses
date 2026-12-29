@@ -122,6 +122,23 @@ export const FALLBACK_BRANCHES: CatalogBranch[] = [
     google_maps_url: "https://maps.app.goo.gl/RYChuEq58R6yphff8?g_st=ic",
     lat: 30.5877,
     lng: 31.493,
+    is_active: true,
+  },
+  {
+    id: "b8",
+    slug: "portsaid-tailoring",
+    name: "فرع شارع بورسعيد تفصيل",
+    short_name: "شارع بورسعيد، المنصورة",
+    city: "المنصورة",
+    category: "tailoring",
+    address: "شارع بورسعيد أمام الجمعية الشرعية بجوار توكيل راية، المنصورة",
+    phone: "+20 1005152373",
+    whatsapp: "201005152373",
+    hours: "يومياً من 1م حتى 10 م",
+    google_maps_url: "https://maps.app.goo.gl/Nns8Xb3gSeKsVSidA?g_st=ic",
+    lat: 31.04,
+    lng: 31.38,
+    is_active: true,
   },
 ];
 
@@ -334,6 +351,39 @@ export async function getAllBranches(): Promise<CatalogBranch[]> {
 
   if (error || !data) return FALLBACK_BRANCHES;
   return data as CatalogBranch[];
+}
+
+export async function getBranchesByCategory(
+  category: "soiree" | "wedding" | "tailoring",
+): Promise<CatalogBranch[]> {
+  const all = await getAllBranches();
+  return all.filter((b) => b.category === category);
+}
+
+export function catalogBranchToBranchData(branch: CatalogBranch) {
+  const cleanPhone = branch.whatsapp.replace(/[^\d]/g, "");
+  const typeLabel =
+    branch.category === "wedding"
+      ? "زفاف"
+      : branch.category === "tailoring"
+        ? "تفصيل"
+        : "سواريه";
+
+  return {
+    id: branch.id,
+    type: typeLabel,
+    name: branch.name,
+    city: branch.city,
+    address: branch.address,
+    phone: branch.phone,
+    hours: branch.hours,
+    whatsappLink: `https://wa.me/${cleanPhone}`,
+    googleMapsLink: branch.google_maps_url,
+    phoneLink: `tel:+${cleanPhone}`,
+    catalogSlug: branch.category !== "tailoring" ? branch.slug : undefined,
+    lat: branch.lat ?? undefined,
+    lng: branch.lng ?? undefined,
+  };
 }
 
 export async function getBranchBySlug(

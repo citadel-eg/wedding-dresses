@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import { BranchPage } from "@/components/branches/BranchPage";
-import { tailoringBranches } from "@/data/branches";
+import {
+  catalogBranchToBranchData,
+  getBranchesByCategory,
+} from "@/lib/catalog";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "تفصيل فساتين خاصة | خياطة وتفصيل راقي على مقاسكِ",
@@ -52,6 +57,8 @@ export default async function TailoringBranchesPage(props: {
   const searchParams = await props.searchParams;
   const location = searchParams?.location;
 
+  const dbBranches = await getBranchesByCategory("tailoring");
+  const tailoringBranches = dbBranches.map(catalogBranchToBranchData);
   const branches = [...tailoringBranches];
   if (location) {
     branches.sort((a, b) => {

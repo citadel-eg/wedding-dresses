@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import { BranchPage } from "@/components/branches/BranchPage";
-import { soireeBranches } from "@/data/branches";
+import {
+  catalogBranchToBranchData,
+  getBranchesByCategory,
+} from "@/lib/catalog";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "فساتين سواريه وسكند لوك | تشكيلة راقية لكل المناسبات",
@@ -51,6 +56,8 @@ export default async function SoireeBranchesPage(props: {
   const searchParams = await props.searchParams;
   const location = searchParams?.location;
 
+  const dbBranches = await getBranchesByCategory("soiree");
+  const soireeBranches = dbBranches.map(catalogBranchToBranchData);
   const branches = [...soireeBranches];
   if (location) {
     branches.sort((a, b) => {

@@ -41,13 +41,23 @@ export function AdminTopbar() {
           <nav className="flex items-center gap-5">
             <Link
               href="/admin"
-              className={`font-sans font-bold text-[16px] sm:text-[17px] transition-colors ${
+              className={`font-sans font-bold text-[15px] sm:text-[17px] transition-colors ${
                 pathname === "/admin" || pathname.startsWith("/admin/dresses")
                   ? "text-[#936a23]"
                   : "text-(--color-foreground-muted) hover:text-[#936a23]"
               }`}
             >
               إدارة الفساتين
+            </Link>
+            <Link
+              href="/admin/branches"
+              className={`font-sans font-bold text-[15px] sm:text-[17px] transition-colors ${
+                pathname.startsWith("/admin/branches")
+                  ? "text-[#936a23]"
+                  : "text-(--color-foreground-muted) hover:text-[#936a23]"
+              }`}
+            >
+              إدارة الفروع
             </Link>
             <Link
               href="/admin/guide"

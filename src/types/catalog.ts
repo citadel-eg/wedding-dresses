@@ -15,6 +15,8 @@ export interface CatalogBranch {
   google_maps_url: string;
   lat?: number | null;
   lng?: number | null;
+  is_active?: boolean;
+  created_at?: string;
 }
 
 export interface Dress {

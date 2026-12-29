@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { FALLBACK_DRESSES } from "@/lib/catalog";
-import type { Dress } from "@/types/catalog";
+import { FALLBACK_BRANCHES, FALLBACK_DRESSES } from "@/lib/catalog";
+import type { CatalogBranch, Dress } from "@/types/catalog";
 
 let cachedAdminClient: SupabaseClient | null = null;
 
@@ -75,4 +75,35 @@ export async function getAdminDressById(id: string): Promise<Dress | null> {
 
   if (error || !data) return null;
   return data as unknown as Dress;
+}
+
+export async function getAdminBranches(): Promise<CatalogBranch[]> {
+  const supabase = getSupabaseAdminClient();
+  if (!supabase) return FALLBACK_BRANCHES;
+
+  const { data, error } = await supabase
+    .from("branches")
+    .select("*")
+    .order("created_at", { ascending: true });
+
+  if (error || !data) return FALLBACK_BRANCHES;
+  return data as CatalogBranch[];
+}
+
+export async function getAdminBranchById(
+  id: string,
+): Promise<CatalogBranch | null> {
+  const supabase = getSupabaseAdminClient();
+  if (!supabase) {
+    return FALLBACK_BRANCHES.find((b) => b.id === id || b.slug === id) ?? null;
+  }
+
+  const { data, error } = await supabase
+    .from("branches")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error || !data) return null;
+  return data as CatalogBranch;
 }

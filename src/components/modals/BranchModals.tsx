@@ -439,9 +439,26 @@ export function AvailableBranchesModal({
   onClose: () => void;
   onBack: () => void;
 }) {
+  const [liveBranches, setLiveBranches] = React.useState(allBranches);
+
+  React.useEffect(() => {
+    let cancelled = false;
+    fetch("/api/branches", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && Array.isArray(data?.branches) && data.branches.length > 0) {
+          setLiveBranches(data.branches);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const filteredAndSortedBranches = React.useMemo(() => {
     // 1. Filter by service type
-    const matches = allBranches.filter((branch) =>
+    const matches = liveBranches.filter((branch) =>
       selectedService ? branch.type === selectedService : true,
     );
 

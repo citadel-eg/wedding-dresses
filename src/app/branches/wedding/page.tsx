@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import { BranchPage } from "@/components/branches/BranchPage";
-import { weddingBranches } from "@/data/branches";
+import {
+  catalogBranchToBranchData,
+  getBranchesByCategory,
+} from "@/lib/catalog";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "فساتين زفاف | تشكيلة راقية وفروع متعددة",
@@ -50,6 +55,8 @@ export default async function WeddingBranchesPage(props: {
   const searchParams = await props.searchParams;
   const location = searchParams?.location;
 
+  const dbBranches = await getBranchesByCategory("wedding");
+  const weddingBranches = dbBranches.map(catalogBranchToBranchData);
   const branches = [...weddingBranches];
   if (location) {
     branches.sort((a, b) => {
